@@ -1,0 +1,207 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(n) = n for 1 <= n <= 3",
+      "id": "seed",
+      "lean_fragment": "subsetPrefix 3 n n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = n",
+      "id": "initial",
+      "lean_fragment": "if n + 1 ≤ seed then n + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "subsets S of {1, ..., n-1}",
+      "id": "subset",
+      "lean_fragment": "(Finset.range n).powerset.filter",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the sum of a(k) over k in S equals n",
+      "id": "sum",
+      "lean_fragment": "(∑ j ∈ s, old (j + 1)) = n + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "number of subsets",
+      "id": "count",
+      "lean_fragment": ".card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "equal terms at different positions are counted as different",
+      "id": "distinct",
+      "lean_fragment": "old (j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1,2,3,1,2,5,6,10,11,11,15,17,19,23,23,27,33,36,42,46,49,56,61,66,72,",
+      "id": "prefixa",
+      "lean_fragment": "1,2,3,1,2,5,6,10,11,11,15,17,19,23,23,27,33,36,42,46,49,56,61,66,72,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "78,86,96,106,114,123,132,143,157,170,184,198,211,229,244,259,277,293,",
+      "id": "prefixb",
+      "lean_fragment": "78,86,96,106,114,123,132,143,157,170,184,198,211,229,244,259,277,293,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "317,342,362,387,407,431,464,489,521,554,583,621,657,688,728,768",
+      "id": "prefixc",
+      "lean_fragment": "317,342,362,387,407,431,464,489,521,554,583,621,657,688,728,768",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(k) > k for 8 <= k <= 20000",
+      "id": "fromeight",
+      "lean_fragment": "8 ≤ k → k ≤ 20000 → k < shentu k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly the first 141 are at most 20000",
+      "id": "small",
+      "lean_fragment": "1 ≤ k → k ≤ 20000 → (shentu k ≤ 20000 ↔ k ≤ 141)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(141) = 19941 and a(142) = 20559",
+      "id": "cutoff",
+      "lean_fragment": "shentu 141 = 19941 ∧ shentu 142 = 20559",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "only descent among the first 20000 terms is a(3) > a(4)",
+      "id": "descend",
+      "lean_fragment": "k < 20000 → (shentu (k + 1) < shentu k ↔ k = 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "only equal consecutive terms in this range",
+      "id": "ties",
+      "lean_fragment": "k < 20000 → (shentu (k + 1) = shentu k ↔ k = 9 ∨ k = 14)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(9) = a(10) = 11 and a(14) = a(15) = 23",
+      "id": "tiedvalues",
+      "lean_fragment": "shentu 9 = 11 ∧ shentu 14 = 23",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(78) = 1972",
+      "id": "anchor",
+      "lean_fragment": "shentu 78 = 1972",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "checked by computer for 78 <= k < 20000",
+      "id": "test",
+      "lean_fragment": "78 ≤ k → k < 20000 → 2 * shentu (k + 1) ^ 8 ≤ 3 * shentu k ^ 8",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1.044 at k = 78",
+      "id": "low",
+      "lean_fragment": "|(shentu 79 : ℝ) / shentu 78 - 1044 / 1000| < 1 / 2000",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1.0006 at k = 19999",
+      "id": "high",
+      "lean_fragment": "|(shentu 20000 : ℝ) / shentu 19999 - 10006 / 10000| < 1 / 20000",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "log_2(a(2*n)/a(n))",
+      "id": "log",
+      "lean_fragment": "Real.log ((shentu (2 * k) : ℝ) / shentu k) / Real.log 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4.296",
+      "id": "hundred",
+      "lean_fragment": "|doubleLog 100 - 4296 / 1000| < 1 / 2000",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "7.682",
+      "id": "thousand",
+      "lean_fragment": "|doubleLog 1000 - 7682 / 1000| < 1 / 2000",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "12.086",
+      "id": "tenk",
+      "lean_fragment": "|doubleLog 10000 - 12086 / 1000| < 1 / 2000",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-033fa2c8f497da331d385894d363dead965d24de",
+  "reading": {
+    "en": {
+      "contribution": "The data pin down the observed exceptions, the finite basis of the conditional argument and the numerical evidence for the growth questions.",
+      "credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield.",
+      "motivation": "Where do counts drop or coincide, and how fast do they grow when the index doubles?",
+      "statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. The first $59$ terms, in order, are\n\n$(1,2,3,1,2,5,6,10,11,11,15,17,19,23,23,27,33,36,42,46)$\n\n$(49,56,61,66,72,78,86,96,106,114,123,132,143,157,170,184,198,211,229,244)$\n\n$(259,277,293,317,342,362,387,407,431,464,489,521,554,583,621,657,688,728,768)$\n\nFor $8\\le k\\le20000$ one has $a(k)>k$. Among the first $20000$ terms precisely the first $141$ are at most $20000$, with $a(141)=19941$ and $a(142)=20559$. The only descent starts at $3$. The only adjacent ties are $a(9)=a(10)=11$ and $a(14)=a(15)=23$.\n\nOne has $a(78)=1972$ and $a(k+1)\\le (3/2)^{1/8}a(k)$ for $78\\le k<20000$. The ratios $a(k+1)/a(k)$ at $k=78,19999$ round to $1.044,1.0006$ respectively. The values of $\\log_2(a(2n)/a(n))$ for $n=100,1000,10000$ round to $4.296,7.682,12.086$ respectively.",
+      "title": "Finite data for Shentu's subset counting sequence through twenty thousand"
+    },
+    "zh": {
+      "contribution": "这些数据列出了已知的例外，给出了条件推论所需的有限起点，也为增长问题提供了数值依据。",
+      "credit": "Buyun Shentu 提出了这条数列及其增长问题。他在十二月六日的修订中说明，相邻项上界尚未得到证明，已给出论证的是以上界为前提的推论。",
+      "motivation": "子集个数会在哪些位置下降或持平？下标翻倍后，这个数会增加多少？",
+      "statement": "取 $a(1)=1$、$a(2)=2$、$a(3)=3$。对每个整数 $n\\ge4$，记 $a(n)$ 为满足 $\\sum_{k\\in S}a(k)=n$ 的下标子集 $S\\subseteq\\{1,\\ldots,n-1\\}$ 的个数。前 $59$ 项依次为\n\n$(1,2,3,1,2,5,6,10,11,11,15,17,19,23,23,27,33,36,42,46)$\n\n$(49,56,61,66,72,78,86,96,106,114,123,132,143,157,170,184,198,211,229,244)$\n\n$(259,277,293,317,342,362,387,407,431,464,489,521,554,583,621,657,688,728,768)$\n\n对 $8\\le k\\le20000$ 有 $a(k)>k$。在前 $20000$ 项中恰好前 $141$ 项不超过 $20000$，且 $a(141)=19941$、$a(142)=20559$。这段中只有从第 $3$ 项到第 $4$ 项出现下降，相邻项相等的情形仅有 $a(9)=a(10)=11$ 和 $a(14)=a(15)=23$。\n\n又有 $a(78)=1972$，且对 $78\\le k<20000$ 有 $a(k+1)\\le(3/2)^{1/8}a(k)$。当 $k=78,19999$ 时，相邻项比值 $a(k+1)/a(k)$ 的近似值分别为 $1.044,1.0006$。当 $n=100,1000,10000$ 时，$\\log_2(a(2n)/a(n))$ 的近似值依次为 $4.296,7.682,12.086$。",
+      "title": "Shentu 子集计数序列前两万项的数值记录"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-005806-5659-ShentuSubsetSequenceFiniteData",
+  "review_scope": {
+    "boundary_cases": "Pairs start no later than index 19999. Each approximation has error strictly less than half a unit in the last place shown. The logarithm is the quotient of natural logarithms. The eighth power comparison uses nonnegative counts.",
+    "correspondence": {
+      "conclusion": "All the finite data in the given prefix and finite scan hold simultaneously.",
+      "correspondence": "At step n plus one the stored prefix is unchanged on the first n indices. Each member j of the zero-based range selects the previous value at j plus one. Taking the cardinality after filtering its powerset counts each admissible set of indices once. Seeding three indices fixes the requested sequence without assuming the existence of a solution to the recursion. Pairs start no later than index 19999. Each approximation has error strictly less than half a unit in the last place shown. The logarithm is the quotient of natural logarithms. The eighth power comparison uses nonnegative counts.",
+      "definitions": "Indices are positive integers. Each index may be chosen at most once. Equal values at different indices can be chosen independently, as with $a(1)=a(4)=1$. Descents and ties are restricted to the first $20000$ terms. Each rounded value has absolute error less than half a unit in its last decimal place.",
+      "hypotheses": "No extra growth assumptions.",
+      "reviewer": "site-review-7b4wQtC5-5Abx41WIc0gY6kTnbXv4K148ziDKjUEMC8",
+      "scope": "Pairs start no later than index 19999. Each approximation has error strictly less than half a unit in the last place shown. The logarithm is the quotient of natural logarithms. The eighth power comparison uses nonnegative counts.",
+      "source_statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. The first $59$ terms, in order, are\n\n$(1,2,3,1,2,5,6,10,11,11,15,17,19,23,23,27,33,36,42,46)$\n\n$(49,56,61,66,72,78,86,96,106,114,123,132,143,157,170,184,198,211,229,244)$\n\n$(259,277,293,317,342,362,387,407,431,464,489,521,554,583,621,657,688,728,768)$\n\nFor $8\\le k\\le20000$ one has $a(k)>k$. Among the first $20000$ terms precisely the first $141$ are at most $20000$, with $a(141)=19941$ and $a(142)=20559$. The only descent starts at $3$. The only adjacent ties are $a(9)=a(10)=11$ and $a(14)=a(15)=23$.\n\nOne has $a(78)=1972$ and $a(k+1)\\le (3/2)^{1/8}a(k)$ for $78\\le k<20000$. The ratios $a(k+1)/a(k)$ at $k=78,19999$ round to $1.044,1.0006$ respectively. The values of $\\log_2(a(2n)/a(n))$ for $n=100,1000,10000$ round to $4.296,7.682,12.086$ respectively."
+    },
+    "dependencies": "Finite sets, powersets, sums and natural recursion define the counts. Real functions express the limits or rounded data where applicable. There is no assumed sequence or unproved lemma.",
+    "domains": "Indices are positive integers. Each index may be chosen at most once. Equal values at different indices can be chosen independently, as with $a(1)=a(4)=1$. Descents and ties are restricted to the first $20000$ terms. Each rounded value has absolute error less than half a unit in its last decimal place.",
+    "nonvacuity": "The prefix is defined by natural number recursion for every input. The fourth term is one, and the fifth counts two different subsets.",
+    "preparer": "site-publication-033fa2c8f497da331d385894d363dead965d24de",
+    "reviewer": "site-review-7b4wQtC5-5Abx41WIc0gY6kTnbXv4K148ziDKjUEMC8",
+    "source_sha256": "ae3cc741f315b811a9ac3965a44a2a7dadec9f87c2a069c34a02c9c26d5b100f",
+    "target_digest": "06c1ff3f2a8c421dfc4b0ccc0a54ff620a05e265213e1c64dc563873ef4c39ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Buyun Shentu"
+    ],
+    "locator": "OEIS A400093, revision eleven, lines 2 to 6, data and rule, with finite checks in lines 8, 9 and 11 to 13",
+    "path": "README.md",
+    "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield.",
+    "revision": "033fa2c8f497da331d385894d363dead965d24de",
+    "sha256": "ae3cc741f315b811a9ac3965a44a2a7dadec9f87c2a069c34a02c9c26d5b100f"
+  },
+  "source_digest": "ae3cc741f315b811a9ac3965a44a2a7dadec9f87c2a069c34a02c9c26d5b100f",
+  "sources": {
+    "README.md": {
+      "sha256": "ae3cc741f315b811a9ac3965a44a2a7dadec9f87c2a069c34a02c9c26d5b100f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\ndef subsetPrefix (seed : ℕ) : ℕ → ℕ → ℕ :=\n  Nat.rec (motive := fun _ => ℕ → ℕ) (fun _ => 0) (fun n old i =>\n    if i = n + 1 then\n      if n + 1 ≤ seed then n + 1\n      else ((Finset.range n).powerset.filter\n        (fun s => (∑ j ∈ s, old (j + 1)) = n + 1)).card\n    else old i)\n\ndef shentu (n : ℕ) : ℕ := subsetPrefix 3 n n\n\nnoncomputable def doubleLog (k : ℕ) : ℝ :=\n  Real.log ((shentu (2 * k) : ℝ) / shentu k) / Real.log 2\n\ndef wishpool_target_prop : Prop :=\n  (List.range 59).map (fun i => shentu (i + 1)) =\n    [1,2,3,1,2,5,6,10,11,11,15,17,19,23,23,27,33,36,42,46,49,56,61,66,72,\n     78,86,96,106,114,123,132,143,157,170,184,198,211,229,244,259,277,293,\n     317,342,362,387,407,431,464,489,521,554,583,621,657,688,728,768] ∧\n  (∀ k : ℕ, 8 ≤ k → k ≤ 20000 → k < shentu k) ∧\n  (∀ k : ℕ, 1 ≤ k → k ≤ 20000 → (shentu k ≤ 20000 ↔ k ≤ 141)) ∧\n  shentu 141 = 19941 ∧ shentu 142 = 20559 ∧\n  (∀ k : ℕ, 1 ≤ k → k < 20000 → (shentu (k + 1) < shentu k ↔ k = 3)) ∧\n  (∀ k : ℕ, 1 ≤ k → k < 20000 → (shentu (k + 1) = shentu k ↔ k = 9 ∨ k = 14)) ∧\n  shentu 9 = 11 ∧ shentu 14 = 23 ∧ shentu 78 = 1972 ∧\n  (∀ k : ℕ, 78 ≤ k → k < 20000 → 2 * shentu (k + 1) ^ 8 ≤ 3 * shentu k ^ 8) ∧\n  |(shentu 79 : ℝ) / shentu 78 - 1044 / 1000| < 1 / 2000 ∧\n  |(shentu 20000 : ℝ) / shentu 19999 - 10006 / 10000| < 1 / 20000 ∧\n  |doubleLog 100 - 4296 / 1000| < 1 / 2000 ∧\n  |doubleLog 1000 - 7682 / 1000| < 1 / 2000 ∧\n  |doubleLog 10000 - 12086 / 1000| < 1 / 2000\n",
+    "state": "preparing",
+    "target_digest": "06c1ff3f2a8c421dfc4b0ccc0a54ff620a05e265213e1c64dc563873ef4c39ea"
+  },
+  "target_id": "proposition"
+}
