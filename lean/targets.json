@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "06c1ff3f2a8c421dfc4b0ccc0a54ff620a05e265213e1c64dc563873ef4c39ea",
-      "source": {
-        "revision": "033fa2c8f497da331d385894d363dead965d24de",
-        "path": "README.md",
-        "sha256": "ae3cc741f315b811a9ac3965a44a2a7dadec9f87c2a069c34a02c9c26d5b100f",
-        "authors": [
-          "Buyun Shentu"
-        ],
-        "locator": "OEIS A400093, revision eleven, lines 2 to 6, data and rule, with finite checks in lines 8, 9 and 11 to 13",
-        "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield."
-      },
       "reading": {
         "en": {
           "statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. The first $59$ terms, in order, are\n\n$(1,2,3,1,2,5,6,10,11,11,15,17,19,23,23,27,33,36,42,46)$\n\n$(49,56,61,66,72,78,86,96,106,114,123,132,143,157,170,184,198,211,229,244)$\n\n$(259,277,293,317,342,362,387,407,431,464,489,521,554,583,621,657,688,728,768)$\n\nFor $8\\le k\\le20000$ one has $a(k)>k$. Among the first $20000$ terms precisely the first $141$ are at most $20000$, with $a(141)=19941$ and $a(142)=20559$. The only descent starts at $3$. The only adjacent ties are $a(9)=a(10)=11$ and $a(14)=a(15)=23$.\n\nOne has $a(78)=1972$ and $a(k+1)\\le (3/2)^{1/8}a(k)$ for $78\\le k<20000$. The ratios $a(k+1)/a(k)$ at $k=78,19999$ round to $1.044,1.0006$ respectively. The values of $\\log_2(a(2n)/a(n))$ for $n=100,1000,10000$ round to $4.296,7.682,12.086$ respectively.",
@@ -35,7 +23,43 @@
           "title": "Shentu 子集计数序列前两万项的数值记录",
           "value": "这些数据列出了已知的例外，给出了条件推论所需的有限起点，也为增长问题提供了数值依据。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Pairs start no later than index 19999. Each approximation has error strictly less than half a unit in the last place shown. The logarithm is the quotient of natural logarithms. The eighth power comparison uses nonnegative counts.",
+        "correspondence": {
+          "conclusion": "All the finite data in the given prefix and finite scan hold simultaneously.",
+          "correspondence": "At step n plus one the stored prefix is unchanged on the first n indices. Each member j of the zero-based range selects the previous value at j plus one. Taking the cardinality after filtering its powerset counts each admissible set of indices once. Seeding three indices fixes the requested sequence without assuming the existence of a solution to the recursion. Pairs start no later than index 19999. Each approximation has error strictly less than half a unit in the last place shown. The logarithm is the quotient of natural logarithms. The eighth power comparison uses nonnegative counts.",
+          "definitions": "Indices are positive integers. Each index may be chosen at most once. Equal values at different indices can be chosen independently, as with $a(1)=a(4)=1$. Descents and ties are restricted to the first $20000$ terms. Each rounded value has absolute error less than half a unit in its last decimal place.",
+          "hypotheses": "No extra growth assumptions.",
+          "reviewer": "site-review-7b4wQtC5-5Abx41WIc0gY6kTnbXv4K148ziDKjUEMC8",
+          "scope": "Pairs start no later than index 19999. Each approximation has error strictly less than half a unit in the last place shown. The logarithm is the quotient of natural logarithms. The eighth power comparison uses nonnegative counts.",
+          "source_statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. The first $59$ terms, in order, are\n\n$(1,2,3,1,2,5,6,10,11,11,15,17,19,23,23,27,33,36,42,46)$\n\n$(49,56,61,66,72,78,86,96,106,114,123,132,143,157,170,184,198,211,229,244)$\n\n$(259,277,293,317,342,362,387,407,431,464,489,521,554,583,621,657,688,728,768)$\n\nFor $8\\le k\\le20000$ one has $a(k)>k$. Among the first $20000$ terms precisely the first $141$ are at most $20000$, with $a(141)=19941$ and $a(142)=20559$. The only descent starts at $3$. The only adjacent ties are $a(9)=a(10)=11$ and $a(14)=a(15)=23$.\n\nOne has $a(78)=1972$ and $a(k+1)\\le (3/2)^{1/8}a(k)$ for $78\\le k<20000$. The ratios $a(k+1)/a(k)$ at $k=78,19999$ round to $1.044,1.0006$ respectively. The values of $\\log_2(a(2n)/a(n))$ for $n=100,1000,10000$ round to $4.296,7.682,12.086$ respectively."
+        },
+        "dependencies": "Finite sets, powersets, sums and natural recursion define the counts. Real functions express the limits or rounded data where applicable. There is no assumed sequence or unproved lemma.",
+        "domains": "Indices are positive integers. Each index may be chosen at most once. Equal values at different indices can be chosen independently, as with $a(1)=a(4)=1$. Descents and ties are restricted to the first $20000$ terms. Each rounded value has absolute error less than half a unit in its last decimal place.",
+        "evidence": {
+          "audit_sha256": "0fe3e4bc7a02d227666d05da116648bb3ae2cac09d8a29c3adfbbb7fb1e833aa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8aa516d413c146e911ba8b08902ab9ef2e2d44f9b6e4d7f28a79a310a700a6be"
+        },
+        "nonvacuity": "The prefix is defined by natural number recursion for every input. The fourth term is one, and the fifth counts two different subsets.",
+        "preparer": "site-publication-033fa2c8f497da331d385894d363dead965d24de",
+        "reviewer": "site-review-7b4wQtC5-5Abx41WIc0gY6kTnbXv4K148ziDKjUEMC8",
+        "source_sha256": "ae3cc741f315b811a9ac3965a44a2a7dadec9f87c2a069c34a02c9c26d5b100f",
+        "target_digest": "06c1ff3f2a8c421dfc4b0ccc0a54ff620a05e265213e1c64dc563873ef4c39ea"
+      },
+      "source": {
+        "authors": [
+          "Buyun Shentu"
+        ],
+        "locator": "OEIS A400093, revision eleven, lines 2 to 6, data and rule, with finite checks in lines 8, 9 and 11 to 13",
+        "path": "README.md",
+        "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield.",
+        "revision": "033fa2c8f497da331d385894d363dead965d24de",
+        "sha256": "ae3cc741f315b811a9ac3965a44a2a7dadec9f87c2a069c34a02c9c26d5b100f"
+      },
+      "state": "ready",
+      "target_digest": "06c1ff3f2a8c421dfc4b0ccc0a54ff620a05e265213e1c64dc563873ef4c39ea"
     }
   }
 }
