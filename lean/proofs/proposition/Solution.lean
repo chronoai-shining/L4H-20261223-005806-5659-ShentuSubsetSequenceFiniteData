@@ -456,41 +456,70 @@ def extractShentu (code i : ℕ) : ℕ :=
 
 def packedData (i : ℕ) : ℕ := extractShentu shentuPacked i
 
-def checkPoint (code i : ℕ) : Bool :=
+-- Divide the radix certificate into bounded blocks, discarding higher digits at each split.
+def checkLocal (code i : ℕ) : Bool :=
   if 142 ≤ i ∧ i ≤ 20000 then
-    decide (20000 < extractShentu code i ∧
-      (i < 20000 → extractShentu code i < extractShentu code (i+1) ∧
-        2 * extractShentu code (i+1)^8 ≤ 3 * extractShentu code i^8))
+    decide (20000 < extractShentu code 0 ∧
+      (i < 20000 → extractShentu code 0 < extractShentu code 1 ∧
+        2 * extractShentu code 1^8 ≤ 3 * extractShentu code 0^8))
   else true
 
-def checkRange (code start : ℕ) : ℕ → Bool
-  | 0 => checkPoint code start
-  | d+1 => checkRange code start d && checkRange code (start+2^d) d
+def compactRange (code start : ℕ) : ℕ → Bool
+  | 0 => checkLocal code start
+  | d+1 =>
+    compactRange (code % (1 <<< (142*(2^d+1)))) start d &&
+      compactRange (code >>> (142*2^d)) (start+2^d) d
 
-theorem checkRange_spec {code start depth i : ℕ} (h : checkRange code start depth = true)
-    (hl : start ≤ i) (hu : i < start + 2^depth) :
-    checkPoint code i = true := by
-  induction depth generalizing start with
+theorem extract_reduce {code len i : ℕ} (hi : i < len) :
+    extractShentu (code % (1 <<< (142*len))) i = extractShentu code i := by
+  unfold extractShentu
+  simp only [Nat.one_shiftLeft,Nat.shiftRight_eq_div_pow,pow_mul]
+  have he : code % (2^142)^len % (2^142)^(i+1) = code % (2^142)^(i+1) :=
+    Nat.mod_mod_of_dvd _ (pow_dvd_pow _ (by omega))
+  rw [pow_succ (2^142) i] at he
+  have hd := congrArg (fun x => x / (2^142)^i) he
+  simpa only [Nat.mod_mul_right_div_self] using hd
+
+theorem extract_shift (code k i : ℕ) :
+    extractShentu (code >>> (142*k)) i = extractShentu code (k+i) := by
+  unfold extractShentu
+  simp only [Nat.shiftRight_eq_div_pow, Nat.div_div_eq_div_mul, ← pow_add, Nat.mul_add]
+
+theorem compactRange_spec {code start depth i : ℕ}
+    (h : compactRange code start depth = true)
+    (hl : start ≤ i) (hu : i < start + 2^depth) (hr : 142 ≤ i) (hr' : i ≤ 20000) :
+    20000 < extractShentu code (i-start) ∧
+      (i < 20000 → extractShentu code (i-start) < extractShentu code (i-start+1) ∧
+        2 * extractShentu code (i-start+1)^8 ≤ 3 * extractShentu code (i-start)^8) := by
+  induction depth generalizing code start with
   | zero =>
     have he : i = start := by simp at hu; omega
-    simpa [checkRange, he] using h
+    rw [compactRange, checkLocal, ← he, ite_eq_left ⟨hr,hr'⟩] at h
+    rw [he, Nat.sub_self, ← he]
+    exact of_decide_eq_true h
   | succ d ih =>
-    have h' := Bool.and_eq_true_iff.mp h
+    have hc := Bool.and_eq_true_iff.mp h
     by_cases hleft : i < start + 2^d
-    · exact ih h'.1 hl hleft
+    · have hrec := ih hc.1 hl hleft
+      rw [extract_reduce (by omega : i-start < 2^d+1),
+          extract_reduce (by omega : i-start+1 < 2^d+1)] at hrec
+      exact hrec
     · rw [pow_succ] at hu
-      exact ih h'.2 (by omega) (by omega)
+      have hrec := ih hc.2 (by omega) (by omega)
+      rw [extract_shift, extract_shift,
+          show 2^d+(i-(start+2^d))=i-start by omega,
+          show 2^d+(i-(start+2^d)+1)=i-start+1 by omega] at hrec
+      exact hrec
 
-theorem packed_check_all : checkRange shentuPacked 0 15 = true := by
+theorem compact_check_all : compactRange shentuPacked 0 15 = true := by
   decide +kernel
 
 theorem packedData_checks {i : ℕ} (hl : 142 ≤ i) (hu : i ≤ 20000) :
     20000 < packedData i ∧
       (i < 20000 → packedData i < packedData (i+1) ∧
         2 * packedData (i+1)^8 ≤ 3 * packedData i^8) := by
-  have hc := checkRange_spec packed_check_all (i := i) (by omega) (by norm_num; omega)
-  rw [checkPoint, ite_eq_left ⟨hl,hu⟩] at hc
-  exact of_decide_eq_true hc
+  simpa only [packedData, Nat.sub_zero] using
+    compactRange_spec compact_check_all (i := i) (by omega) (by norm_num; omega) hl hu
 
 theorem subsetCount_congr {a b : ℕ → ℕ} {n i : ℕ} (h : ∀ j, 1 ≤ j → j ≤ n → a j = b j) :
     subsetCount a n i = subsetCount b n i := by
