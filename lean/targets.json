@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-005806-5659-ShentuSubsetSequenceFiniteData",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "06c1ff3f2a8c421dfc4b0ccc0a54ff620a05e265213e1c64dc563873ef4c39ea",
+      "source": {
+        "revision": "033fa2c8f497da331d385894d363dead965d24de",
+        "path": "README.md",
+        "sha256": "ae3cc741f315b811a9ac3965a44a2a7dadec9f87c2a069c34a02c9c26d5b100f",
+        "authors": [
+          "Buyun Shentu"
+        ],
+        "locator": "OEIS A400093, revision eleven, lines 2 to 6, data and rule, with finite checks in lines 8, 9 and 11 to 13",
+        "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield."
+      },
+      "reading": {
+        "en": {
+          "statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. The first $59$ terms, in order, are\n\n$(1,2,3,1,2,5,6,10,11,11,15,17,19,23,23,27,33,36,42,46)$\n\n$(49,56,61,66,72,78,86,96,106,114,123,132,143,157,170,184,198,211,229,244)$\n\n$(259,277,293,317,342,362,387,407,431,464,489,521,554,583,621,657,688,728,768)$\n\nFor $8\\le k\\le20000$ one has $a(k)>k$. Among the first $20000$ terms precisely the first $141$ are at most $20000$, with $a(141)=19941$ and $a(142)=20559$. The only descent starts at $3$. The only adjacent ties are $a(9)=a(10)=11$ and $a(14)=a(15)=23$.\n\nOne has $a(78)=1972$ and $a(k+1)\\le (3/2)^{1/8}a(k)$ for $78\\le k<20000$. The ratios $a(k+1)/a(k)$ at $k=78,19999$ round to $1.044,1.0006$ respectively. The values of $\\log_2(a(2n)/a(n))$ for $n=100,1000,10000$ round to $4.296,7.682,12.086$ respectively.",
+          "title": "Finite data for Shentu's subset counting sequence through twenty thousand",
+          "value": "The data pin down the observed exceptions, the finite basis of the conditional argument and the numerical evidence for the growth questions."
+        },
+        "zh": {
+          "statement": "取 $a(1)=1$、$a(2)=2$、$a(3)=3$。对每个整数 $n\\ge4$，记 $a(n)$ 为满足 $\\sum_{k\\in S}a(k)=n$ 的下标子集 $S\\subseteq\\{1,\\ldots,n-1\\}$ 的个数。前 $59$ 项依次为\n\n$(1,2,3,1,2,5,6,10,11,11,15,17,19,23,23,27,33,36,42,46)$\n\n$(49,56,61,66,72,78,86,96,106,114,123,132,143,157,170,184,198,211,229,244)$\n\n$(259,277,293,317,342,362,387,407,431,464,489,521,554,583,621,657,688,728,768)$\n\n对 $8\\le k\\le20000$ 有 $a(k)>k$。在前 $20000$ 项中恰好前 $141$ 项不超过 $20000$，且 $a(141)=19941$、$a(142)=20559$。这段中只有从第 $3$ 项到第 $4$ 项出现下降，相邻项相等的情形仅有 $a(9)=a(10)=11$ 和 $a(14)=a(15)=23$。\n\n又有 $a(78)=1972$，且对 $78\\le k<20000$ 有 $a(k+1)\\le(3/2)^{1/8}a(k)$。当 $k=78,19999$ 时，相邻项比值 $a(k+1)/a(k)$ 的近似值分别为 $1.044,1.0006$。当 $n=100,1000,10000$ 时，$\\log_2(a(2n)/a(n))$ 的近似值依次为 $4.296,7.682,12.086$。",
+          "title": "Shentu 子集计数序列前两万项的数值记录",
+          "value": "这些数据列出了已知的例外，给出了条件推论所需的有限起点，也为增长问题提供了数值依据。"
+        }
+      }
+    }
+  }
 }
